@@ -26,7 +26,7 @@ Built as a Fiverr / Upwork deliverable: clean, PEP8, type-hinted, commented, eas
 ### 🚀 Quick Start (Demo — works instantly)
 
 ```bash
-git clone https://github.com/yourusername/rolex-price-monitor.git
+git clone https://github.com/osykasergey8-code/rolex-price-monitor.git
 cd rolex-price-monitor
 
 python3 -m venv venv
