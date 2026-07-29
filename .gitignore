@@ -1,0 +1,10 @@
+__pycache__/
+venv/
+data/prices.db
+data/exports/*.csv
+logs/*.log
+logs/debug_*.html
+!data/exports/.gitkeep
+!logs/.gitkeep
+.DS_Store
+.vscode/
