@@ -1,11 +1,9 @@
-# Rolex Price Monitor — Chrono24 Automated Tracker
+# Rolex Price Monitor: Chrono24 price tracker
 
 ![Python](https://img.shields.io/badge/Python-3.9%2B-blue)
 ![License](https://img.shields.io/badge/License-MIT-green)
-![Status](https://img.shields.io/badge/Status-Production--Ready-brightgreen)
-![Scraper](https://img.shields.io/badge/Scraper-Anti--Bot%20%26%20Self--Healing-orange)
 
-> Production-ready, low-volume tracker for Rolex models on Chrono24. Built for portfolio, dealers, collectors and flip-market analysis. Demo mode included.
+> Small, low-volume tracker for Rolex models on Chrono24. Stores the cheapest listing per model in SQLite and flags new lows. Demo mode included. Single-file project without automated tests, meant as a working example.
 
 ### 🔥 What This Does
 
@@ -14,12 +12,12 @@
 - **SQLite price history** — perfect for trend charts, dashboards, analytics
 - **New Lowest Price detection** — flags `🔥 NEW LOWEST!` automatically vs. historical min
 - **Daily CSV exports** — `data/exports/rolex_prices_YYYY-MM-DD.csv` + `latest.csv`
-- **Anti-bot:** rotating User-Agents, random delays (2-5s), persistent session
-- **Self-healing parser:** 3 fallback strategies + auto debug HTML dump if layout changes
+- **Polite requests:** random delays (2-5 s), one session, rotating User-Agent strings
+- **Fallback parser:** 3 parsing strategies, and the page HTML is saved for debugging if the layout changes
 - **Logging:** daily rotating logs in `/logs`
-- **Demo mode:** `--demo` runs with realistic mock data — no requests, perfect for GitHub / Upwork demo
+- **Demo mode:** `--demo` runs with sample data and makes no requests to Chrono24
 
-Built as a Fiverr / Upwork deliverable: clean, PEP8, type-hinted, commented, easy to customize.
+Type-hinted and commented, easy to customize.
 
 ---
 
@@ -34,7 +32,7 @@ source venv/bin/activate  # Windows: venv\Scripts\activate
 
 pip install -r requirements.txt
 
-# Run demo (no Chrono24 requests, perfect for portfolio review)
+# Run demo (sample data, no requests to Chrono24)
 python src/scraper.py --demo
 
 # Track custom models (live)
@@ -84,7 +82,7 @@ rolex-price-monitor/
 ### 🏗 Architecture
 
 1.  **Session Layer:** `requests.Session` + rotating UA + polite delay
-2.  **Parser Layer (Self-Healing):**
+2.  **Parser Layer (with fallbacks):**
     - V1: CSS selectors for article cards (`js-article-item`, `article-item-container`)
     - V2: JSON-LD extraction (`application/ld+json` offers)
     - V3: Regex fallback for price patterns
@@ -106,7 +104,7 @@ DELAY_MIN = 3.0 # more polite
 0 9 * * * /usr/bin/python3 /path/to/rolex-price-monitor/src/scraper.py >> /path/to/logs/cron.log 2>&1
 ```
 
-### 📈 Premium Features You Can Offer (Upsell)
+### 📈 Possible extensions
 
 - Telegram / Email / Discord alerts on new low
 - Price trend charts: `pandas` → `matplotlib` / `plotly`
@@ -115,7 +113,7 @@ DELAY_MIN = 3.0 # more polite
 - Proxy rotation + Dockerized deployment
 - Excel report with formatting
 
-Snippet for Telegram (PRO):
+Snippet for Telegram:
 ```python
 # if snapshot.is_new_low:
 #   requests.post(f"https://api.telegram.org/bot{TOKEN}/sendMessage", ...)
@@ -123,7 +121,7 @@ Snippet for Telegram (PRO):
 
 ### 🛡️ Important Notes / Compliance
 
-This tool is for **personal portfolio tracking / low-volume monitoring**.
+This tool is for **personal, low-volume monitoring**.
 
 - Chrono24 ToS restricts high-frequency scraping. Implementation uses polite delays (1 req per 2-5 sec) and low volume.
 - Recommend clients verify ToS for commercial use.
@@ -137,8 +135,8 @@ This tool is for **personal portfolio tracking / low-volume monitoring**.
 
 ### License
 
-MIT — free for commercial resale as part of your service.
+MIT
 
 ---
-**Built by Sergey Osyka | Senior Python Engineer | Optimized for Upwork / Fiverr delivery**
-For portfolio demo: use `--demo` flag — client can see full flow without triggering anti-bot.
+**Author: Sergey Osyka**
+To see the full flow without any requests to Chrono24, run it with the `--demo` flag.
